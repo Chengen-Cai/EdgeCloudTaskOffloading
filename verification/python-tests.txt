@@ -1,0 +1,33 @@
+test_fixed_assist_GET (test_asgi.ASGI.test_fixed_assist_GET) ... ok
+test_http_and_ws (test_asgi.ASGI.test_http_and_ws) ... ok
+test_AT08_expired_unknown_no_rerun (test_core.Ownership.test_AT08_expired_unknown_no_rerun) ... ok
+test_AT08_full_next_and_epoch (test_core.Ownership.test_AT08_full_next_and_epoch) ... ok
+test_AT08_lost_receipts_query_result_before_receipt (test_core.Ownership.test_AT08_lost_receipts_query_result_before_receipt) ... ok
+test_AT08_physical_timeout_and_stale_callbacks (test_core.Ownership.test_AT08_physical_timeout_and_stale_callbacks) ... ok
+test_N06_revisit_reverse_hops_ACK (test_core.Ownership.test_N06_revisit_reverse_hops_ACK) ... ok
+test_N07_fixed_GET_and_offer_binding (test_core.Ownership.test_N07_fixed_GET_and_offer_binding) ... ok
+test_N12_partial_batch_replay_wrong_epoch_then_verified (test_core.Ownership.test_N12_partial_batch_replay_wrong_epoch_then_verified) ... ok
+test_AT02_B0_B1_six (test_core.Planner.test_AT02_B0_B1_six) ... ok
+test_AT02_B2_six_and_age (test_core.Planner.test_AT02_B2_six_and_age) ... ok
+test_ETA_reservations_and_budget (test_core.Planner.test_ETA_reservations_and_budget) ... ok
+test_N10_protect_visited_fifo (test_core.Planner.test_N10_protect_visited_fifo) ... ok
+test_N11_mandatory_rotation_before_B0_and_free (test_core.Planner.test_N11_mandatory_rotation_before_B0_and_free) ... ok
+test_N01_N02_N03_N04_N05_N07_N08_N09_threaded (test_core.Process.test_N01_N02_N03_N04_N05_N07_N08_N09_threaded) ... ok
+test_P01_to_P09_and_contract_rejections (test_core.Process.test_P01_to_P09_and_contract_rejections) ... ok
+test_P10_replace_process_and_search_partial (test_core.Process.test_P10_replace_process_and_search_partial) ... ok
+test_team_adapter_signature_and_BGR (test_core.Process.test_team_adapter_signature_and_BGR) ... ok
+test_AT08_corrupt_mixed_logs (test_experiment.Experimental.test_AT08_corrupt_mixed_logs) ... ok
+test_topology_isolated (test_experiment.Experimental.test_topology_isolated) ... ok
+test_AT06_fixture (test_metrics.Metrics.test_AT06_fixture) ... ok
+test_dataset_and_phone_export_collector (test_more.Boundaries.test_dataset_and_phone_export_collector) ... ok
+test_link_direction_and_deadline (test_more.Boundaries.test_link_direction_and_deadline) ... ok
+test_malformed_binary_and_budget (test_more.Boundaries.test_malformed_binary_and_budget) ... ok
+test_nonblocking_shutdown_and_caps (test_more.Boundaries.test_nonblocking_shutdown_and_caps) ... ok
+test_oldest_then_rotation (test_more.Boundaries.test_oldest_then_rotation) ... ok
+test_restart_epoch_and_hello_isolation (test_more.Boundaries.test_restart_epoch_and_hello_isolation) ... ok
+test_same_task_id_different_origin_and_log_isolation (test_more.Boundaries.test_same_task_id_different_origin_and_log_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.518s
+
+OK

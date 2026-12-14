@@ -1,0 +1,87 @@
+{
+  "name": "group13-m0",
+  "services": {
+    "node-a": {
+      "build": {
+        "context": "..",
+        "dockerfile": "deploy/Dockerfile"
+      },
+      "image": "group13-m0:local",
+      "environment": {
+        "M0_NODE": "A",
+        "M0_TOKEN": "${M0_TOKEN:?set M0_TOKEN}",
+        "M0_RUN": "${M0_RUN:?use new run ID}",
+        "M0_LOCK": "${M0_LOCK:-1}",
+        "M0_POLICY": "${M0_POLICY:-B2}",
+        "M0_MODE": "${M0_MODE:-Simulation}",
+        "M0_WORK": "${M0_WORK:-55,38,15}",
+        "M0_PERIOD": "${M0_PERIOD:-50}",
+        "M0_PEERS": "{\"B\": \"http://node-b:8011\"}",
+        "M0_OBSERVERS": "{\"A\": \"http://node-a:8011\", \"B\": \"http://node-b:8011\"}",
+        "M0_PHONES": "${M0_PHONES:-P}"
+      },
+      "cpus": 1.0,
+      "mem_limit": "768m",
+      "ports": [
+        "${M0_BIND:-127.0.0.1}:8011:8011"
+      ],
+      "volumes": [
+        "results-a:/results"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8011/health',timeout=2)"
+        ],
+        "interval": "10s",
+        "timeout": "3s",
+        "retries": 6
+      }
+    },
+    "node-b": {
+      "build": {
+        "context": "..",
+        "dockerfile": "deploy/Dockerfile"
+      },
+      "image": "group13-m0:local",
+      "environment": {
+        "M0_NODE": "B",
+        "M0_TOKEN": "${M0_TOKEN:?set M0_TOKEN}",
+        "M0_RUN": "${M0_RUN:?use new run ID}",
+        "M0_LOCK": "${M0_LOCK:-1}",
+        "M0_POLICY": "${M0_POLICY:-B2}",
+        "M0_MODE": "${M0_MODE:-Simulation}",
+        "M0_WORK": "${M0_WORK:-55,38,15}",
+        "M0_PERIOD": "${M0_PERIOD:-50}",
+        "M0_PEERS": "{\"A\": \"http://node-a:8011\"}",
+        "M0_OBSERVERS": "{\"A\": \"http://node-a:8011\", \"B\": \"http://node-b:8011\"}",
+        "M0_PHONES": ""
+      },
+      "cpus": 1.0,
+      "mem_limit": "768m",
+      "ports": [
+        "127.0.0.1:8012:8011"
+      ],
+      "volumes": [
+        "results-b:/results"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8011/health',timeout=2)"
+        ],
+        "interval": "10s",
+        "timeout": "3s",
+        "retries": 6
+      }
+    }
+  },
+  "volumes": {
+    "results-a": {},
+    "results-b": {}
+  }
+}

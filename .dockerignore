@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!contracts/
+!contracts/**
+!server/
+!server/**
+!deploy/
+!deploy/shape.sh
+**/__pycache__/
+**/*.pyc

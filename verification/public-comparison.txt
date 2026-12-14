@@ -1,0 +1,13 @@
+edge-task-offloading-public-main.zip ece776389da616f6e211ab14d552c7d08125b884794c0e4656b2d345eea016d8
+policy choose 20
+model eligible 79
+model claim_for 86
+model finish 113
+controller finish 89
+controller tick 131
+controller on_offer 207
+transfers reserve 17
+transfers on_batch 66
+transfers forward 148
+PASS 3000 seeded plans (1000 per policy), counts / scores / J(k)
+PASS 200 seeded claim orders, visits and protection

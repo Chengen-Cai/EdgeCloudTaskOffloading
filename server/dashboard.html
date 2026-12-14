@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group 13 · 任務觀測台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#172e3d;font:14px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+header{background:#102f40;color:#fff}header>div,main{max-width:1400px;margin:auto;padding:20px 4vw}
+h1{font-size:23px;font-weight:600;letter-spacing:.03em;margin:5px 0}h2{font-size:16px;margin:0 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.apart{justify-content:space-between}
+.kicker{color:#76dbc0;font:600 12px monospace;letter-spacing:.15em}small,.dim{color:#617484;font-size:12px}
+button,input,select,.file{border:1px solid #cbd7de;background:white;color:#153444;border-radius:6px;font:inherit;padding:7px 12px}
+button,.file,select{cursor:pointer}button.primary{background:#0b756a;color:white;border-color:#0b756a}button:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}
+section{background:white;border:1px solid #dce5e9;border-radius:10px;padding:18px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid #e9edf1;padding:8px 7px;white-space:nowrap}th{color:#526875;font-weight:500;background:#f6f9fa}
+.scroll{overflow:auto;max-height:340px}.value{font-size:24px;font-weight:600;color:#09695f}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.stats section{padding:14px 18px}
+#topo{display:block;width:100%;height:220px}#graph{display:block;width:100%;height:145px}
+#note{color:#146d63}#error{color:#b14127;white-space:pre-wrap}.muted{opacity:.52}
+pre{font:12px/1.6 monospace;white-space:pre-wrap;max-height:230px;overflow:auto}
+a{color:#167268}input[type=number]{width:90px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.value{font-size:19px}}
+</style>
+<header><div class="row apart"><div><div class="kicker">GROUP 13　 /　 EDGE CLOUD</div><h1>任務觀測台</h1></div>
+<div class="row"><input type="password" id="token" placeholder="實驗權杖" autocomplete="off">
+<button class="primary" id="go">開始監看</button><button id="stop">暫停</button>
+<label class="file">載入 JSONL<input id="files" type="file" multiple hidden accept=".jsonl"></label></div></div></header>
+<main>
+<div class="row apart"><div class="row"><select id="scope"><option value="global">全域拓樸</option><option value="local">本機</option></select>
+<select id="node"><option>尚無節點</option></select><label><input type="checkbox" id="motion" checked>交接動畫</label></div>
+<span id="note">連線後每秒更新，亦可一次選取同一輪的 nodes/*.jsonl。</span></div><div id="error"></div>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<section><h2>節點與傳輸方向</h2><svg id="topo" viewBox="0 0 540 220"></svg>
+<div class="dim" id="links">圓點代表近期交接事件。過期節點會淡化。</div></section>
+<section><h2>本機佇列與實體槽</h2><div class="scroll" id="queues"></div><pre id="meta"></pre></section>
+</div>
+<div class="grid">
+<section><div class="row apart"><h2>分流決策</h2><select id="plans"></select></div><div id="details"></div>
+<div class="scroll" id="costs"></div><pre id="inputs"></pre></section>
+<section><h2>來源成功吞吐與延遲</h2>
+<div id="rate"></div><svg id="graph" viewBox="0 0 540 145"></svg>
+<small>綠線為來源成功數／秒，橘線為最近成功延遲（ms），各依自身最大值縮放。伺服器各階段結束數另列。</small></section>
+</div>
+<section><div class="row apart"><h2>交接與回程</h2><input id="find" placeholder="任務、Grant 或交接鍵"></div>
+<div class="scroll" id="trace"></div><small>按觀測時間排列，跨機時序以交接鍵核對。離線檔含暖機，精確統計請看 summary.json。</small></section>
+<div class="grid"><section><h2>本機設定</h2><div class="row"><select id="policy"><option>B0</option><option>B1</option><option>B2</option></select>
+<label>θ ms <input id="threshold" type="number" value="5" min="0"></label><label>容量 <input id="capacity" type="number" min="1" value="64"></label>
+<button id="apply">套用</button><button id="lock">鎖定本輪</button></div><div class="dim" id="why"></div></section>
+<section><h2>紀錄與控制</h2><div class="row"><button id="export">匯出本機 JSONL</button><button id="halt">緊急停止取件</button></div><p class="dim">緊急停止會標記本輪無效，已接受工作仍會排空。監看資料僅用於觀察。</p></section></div>
+</main>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>n==null?'—':Number(n).toFixed(1),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const table=(heads,rows)=>rows.length?'<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="dim">目前沒有符合條件的紀錄</p>'
+let nodes=[],timer,samplesHistory=[],before,offline=false,all=[],choices=[],seen=new Set(),pending=false
+const put=(id,val)=>el(id).textContent=val
+const select=(id,labels)=>{let e=el(id),v=e.value;e.replaceChildren(...labels.map(([k,l])=>new Option(l,k)));if(labels.some(a=>a[0]===v))e.value=v}
+async function api(path,body){let r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+el('token').value,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+if(!r.ok)throw Error(r.status===401?'權杖未通過驗證':r.status===409?'節點有工作、已鎖定或設定值不合法':'請求失敗 '+r.status);return r}
+function graph(){
+let values=samplesHistory.slice(-80),max=[1,2].map(i=>Math.max(1,...values.map(v=>v[i]||0)))
+put('rate',values.length?'成功 '+fmt(values.at(-1)[1])+' 筆/s　延遲 '+fmt(values.at(-1)[2])+' ms　｜　各軸峰值 '+max.map(fmt).join(' / '):'等待來源手機資料')
+el('graph').innerHTML=[20,70,120].map(y=>'<path stroke="#dfe7eb" d="M8 '+y+'H532"/>').join('')+[1,2].map(i=>'<polyline stroke="'+(i===1?'#078776':'#d98135')+'" stroke-width="2.8" fill="none" points="'+values.map((v,x)=>(10+518*x/Math.max(1,values.length-1))+','+(125-105*(v[i]||0)/max[i-1])).join(' ')+'"/>').join('')
+}
+function topo(){
+let coords={},links=new Set(),ages=[],off=new Set(),edge=[],origin={}
+for(let n of nodes){
+ if(n.offline)off.add(n.node)
+ coords[n.node]=null
+ for(let [id,p] of Object.entries(n.peers||{})){
+  coords[id]=null;links.add([n.node,id].sort().join('/'))
+  if(!p.connected||p.age_ms>n.config.snapshot_ttl_ms){off.add(id)}
+  ages.push(n.node+'→'+id+' '+(p.connected?fmt(p.age_ms)+' ms':'斷線'))
+  if(p.role==='phone'&&p.status&&p.connected&&p.age_ms<=n.config.snapshot_ttl_ms)origin[id]=p.status
+ }
+}
+if(offline)for(let e of all)if(e.peer){coords[e.peer]=null;links.add([e.node,e.peer].sort().join('/'))}
+let ids=Object.keys(coords).sort()
+ids.forEach((k,i)=>{let a=i*2*Math.PI/ids.length;coords[k]=ids.length===1?[270,105]:[270+200*Math.cos(a),110+79*Math.sin(a)]})
+for(let key of links){let [a,b]=key.split('/');edge.push('<path stroke="#b7cbd1" stroke-width="2" d="M'+coords[a]+'L'+coords[b]+'"/>')}
+let moving=all.filter(e=>e.type==='TRANSFER_START'&&coords[e.node]&&coords[e.peer]).slice(-15)
+if(el('motion').checked)for(let e of moving){
+ let k=e.node+e.epoch+e.event_id;if(seen.has(k))continue
+ edge.push('<circle r="5" fill="#e68535"><animateMotion dur=".9s" fill="freeze" path="M'+coords[e.node]+' L'+coords[e.peer]+'"/></circle>');seen.add(k)
+}
+if(seen.size>4096)seen=new Set(moving.map(e=>e.node+e.epoch+e.event_id))
+el('topo').innerHTML=edge.join('')+ids.map(id=>'<g class="'+(off.has(id)?'muted':'')+'"><circle r="23" cx="'+coords[id][0]+'" cy="'+coords[id][1]+'" fill="'+(origin[id]?'#117f75':'#173d53')+'"/><text x="'+coords[id][0]+'" y="'+(coords[id][1]+5)+'" text-anchor="middle" fill="white">'+esc(id.slice(0,5))+'</text></g>').join('')
+put('links',offline?'離線檔案 · 僅重播最後 15 次交接':ages.join('　')||'尚未收到鄰居狀態')
+if(!offline&&Object.keys(origin).length){
+ let a=Object.values(origin),now=Date.now(),n=a.reduce((v,s)=>v+s.success,0)
+ if(before&&n>=before.n&&now>before.now+300)samplesHistory.push([now,(n-before.n)*1000/(now-before.now),a.find(s=>s.last_latency_ms)?.last_latency_ms])
+ before={n,now}
+}
+}
+function plan(){
+ let p=choices.find(x=>String(x.event_id)===el('plans').value)||choices[0]
+ put('details',p?p.policy+'　'+p.mode+'　'+p.stage+'　'+p.reason+'　k = '+p.count+'　θ = '+p.threshold:'等待實際決策')
+ let b1=p?.policy==='B1';el('costs').innerHTML=table(b1?['等待差 D','批次上限']:['k','Ts','Tr','M','J'],(p?.candidates||[]).map(c=>b1?[c.D,c.cap]:[c.k,...[c.Ts,c.Tr,c.M,c.J].map(fmt)]))
+ put('inputs',p?'來源 '+JSON.stringify(p.source)+'\n接收 '+JSON.stringify(p.receiver)+'\n方向量測 '+JSON.stringify(p.link):'')
+}
+function trace(){let f=el('find').value;el('trace').innerHTML=table(['觀測時間','節點','事件','任務','階段','鄰居','交接鍵','授權鍵','bytes'],all.filter(e=>/GRANT|TRANSFER|RESULT|RETURN|RECEIPT|TASK_COMPLETE|FAIL|TIMEOUT/.test(e.type)&&[e.task_id,e.transfer,e.grant].join(' ').includes(f)).slice(-160).reverse().map(e=>[new Date(e.timestamp_ms).toLocaleTimeString(),e.node,e.type,e.task_id,e.stage,e.peer,e.transfer,e.grant,e.payload_bytes]))}
+function render(){
+ let n=nodes.find(x=>x.node===el('node').value)||nodes[0];if(!n)return
+ let data=n.events||[],st=n.stages||{},locked=offline||n!==nodes[0]||n.config.locked||n.busy||data.some(e=>e.type==='ENQUEUE')
+ el('stats').innerHTML=[['節點 / 策略',n.node+' · '+(n.config.policy||'手機')],['處理模式',n.config.mode],['等待中',Object.values(st).reduce((v,q)=>v+q.waiting,0)],['本機階段完成（可見紀錄）',data.filter(e=>e.type==='WORK_END').length]].map(([a,b])=>'<section><div class="dim">'+esc(a)+'</div><div class="value">'+esc(b)+'</div></section>').join('')
+ el('queues').innerHTML=table(['階段','等待','預留','占槽','均時 ms','剩餘 ms'],Object.entries(st).map(([s,q])=>[s,q.waiting,q.reserved,q.running,fmt(q.service),fmt(q.remaining)]))
+ put('meta','實驗 '+n.run+'\n'+(offline?'最後事件狀態':JSON.stringify(n.memory)+'\n'+JSON.stringify(n.resources))+'\n'+(n.invalid||[]).join(' '))
+ choices=data.filter(e=>e.type==='DECISION').reverse()
+ select('plans',choices.slice(0,80).map(p=>[String(p.event_id),'#'+p.event_id+' '+p.peer+' '+p.stage+' '+p.mode]))
+ plan();trace();graph()
+ for(let id of ['apply','lock'])el(id).disabled=locked
+ for(let id of ['halt','export'])el(id).disabled=offline||n!==nodes[0]
+ put('why',locked?'唯讀。離線、遠端檢視、已鎖定或有工作時無法改動。':'僅限本機閒置且尚未入列的節點。')
+}
+function update(){
+ all=nodes.flatMap(n=>n.events||[]).sort((a,b)=>a.timestamp_ms-b.timestamp_ms)
+ select('node',nodes.filter(n=>!n.offline).map(n=>[n.node,n.node]))
+ topo();render()
+}
+async function poll(){
+ if(pending||offline)return;pending=true
+ try{let data=await (await api('monitor/'+el('scope').value)).json();if(offline)return
+ nodes=Array.isArray(data)?data:[data];update();put('note','觀測於 '+new Date().toLocaleTimeString());put('error','')}
+ catch(e){put('error',e.message+'，畫面保留上次資料');clearInterval(timer)}finally{pending=false}
+}
+el('go').onclick=()=>{clearInterval(timer);offline=false;samplesHistory=[];before=null;poll();timer=setInterval(poll,1000)}
+el('stop').onclick=()=>{clearInterval(timer);put('note','已暫停輪詢')}
+el('plans').onchange=plan;el('node').onchange=render;el('find').oninput=trace
+async function config(o){try{await api('control/config',o);await poll()}catch(e){put('error',e.message)}}
+el('apply').onclick=()=>config({policy:el('policy').value,capacity:Number(el('capacity').value),threshold:Number(el('threshold').value)})
+el('lock').onclick=()=>config({locked:true})
+el('halt').onclick=()=>{if(confirm('停止新取件並標記本輪無效？'))config({emergency:true})}
+el('export').onclick=async()=>{let a=document.createElement('a');a.href=URL.createObjectURL(await (await api('export/events')).blob());a.download=nodes[0].node+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+el('files').onchange=async e=>{
+ clearInterval(timer);offline=true;samplesHistory=[];seen.clear()
+ try{
+ nodes=[];let ids=new Set()
+ for(let file of e.target.files){
+  let events=(await file.text()).trim().split(/\r?\n/).map(s=>JSON.parse(s)),head=events[0],stages={}
+  for(let ev of events){ids.add(ev.experiment_id);if(ev.stage&&ev.waiting!=null)stages[ev.stage]={waiting:ev.waiting,reserved:ev.reserved,running:ev.physical}}
+  nodes.push({node:head.node,run:head.experiment_id,config:head.config||{mode:'手機'},stages,events})
+  let ok=events.filter(v=>v.type==='TASK_COMPLETE'&&v.status==='SUCCESS')
+  for(let r of ok)samplesHistory.push([r.mono_ms,ok.filter(v=>v.mono_ms<=r.mono_ms&&r.mono_ms-v.mono_ms<1000).length,r.latency_ms])
+ }
+ if(ids.size!==1)throw Error('請只選同一輪的檔案')
+ update();put('note','離線重播 · '+nodes[0].run);put('error','')
+ }catch(e){put('error',e.message)}
+}
+for(let id of ['apply','lock','halt','export'])el(id).disabled=true
+</script></html>

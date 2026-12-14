@@ -1,0 +1,93 @@
+{
+  "planned": 24,
+  "success": 24,
+  "partial": 0,
+  "failed": 0,
+  "rejected": 0,
+  "unfinished": 0,
+  "not_submitted": 0,
+  "window_ms": 2313.0,
+  "drain_ms": 2094.0,
+  "success_rate": 1.0,
+  "throughput_s": 10.376134889753567,
+  "mean_ms": 1150.9583333333333,
+  "p50_ms": 1156.0,
+  "p95_ms": 1996.2499999999998,
+  "makespan_ms": 2313.0,
+  "truncated": false,
+  "experiment_id": "DR01-544cad57fa0c",
+  "transport": "in_process",
+  "nodes": {
+    "A": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 2,
+        "RESOURCE": 2,
+        "GRANT": 47,
+        "ENQUEUE": 25,
+        "TRANSFER_END": 25,
+        "DEQUEUE": 25,
+        "WORK_START": 25,
+        "WORK_END": 25,
+        "RETURN_SEND": 25,
+        "RESULT_ACK": 25,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S3": 386.0
+      },
+      "mean_stage_wait_ms": {
+        "S3": 47.56
+      },
+      "transfers": 0,
+      "payload_bytes": 0,
+      "incoming": {}
+    },
+    "B": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "RESOURCE": 2,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {},
+      "mean_stage_wait_ms": {},
+      "transfers": 0,
+      "payload_bytes": 0,
+      "incoming": {}
+    },
+    "P": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "TASK_SUBMIT": 25,
+        "ENQUEUE": 75,
+        "DEQUEUE": 50,
+        "WORK_START": 50,
+        "RESOURCE": 2,
+        "WORK_END": 50,
+        "TRANSFER_START": 25,
+        "RECEIPT": 25,
+        "RESULT_RECEIVED": 25,
+        "TASK_COMPLETE": 25,
+        "RUN_START": 1,
+        "STOP_INPUT": 1,
+        "RUN_END": 1,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 2203.0,
+        "S2": 1203.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 909.36,
+        "S2": 0.0
+      },
+      "transfers": 25,
+      "payload_bytes": 51200,
+      "incoming": {}
+    }
+  },
+  "invalid": [],
+  "valid": true
+}

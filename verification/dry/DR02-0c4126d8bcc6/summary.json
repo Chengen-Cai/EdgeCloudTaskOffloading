@@ -1,0 +1,118 @@
+{
+  "planned": 24,
+  "success": 24,
+  "partial": 0,
+  "failed": 0,
+  "rejected": 0,
+  "unfinished": 0,
+  "not_submitted": 0,
+  "window_ms": 750.0,
+  "drain_ms": 531.0,
+  "success_rate": 1.0,
+  "throughput_s": 32.0,
+  "mean_ms": 370.4166666666667,
+  "p50_ms": 351.5,
+  "p95_ms": 609.0,
+  "makespan_ms": 750.0,
+  "truncated": false,
+  "experiment_id": "DR02-0c4126d8bcc6",
+  "transport": "in_process",
+  "nodes": {
+    "A": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 2,
+        "RESOURCE": 1,
+        "GRANT": 22,
+        "ENQUEUE": 43,
+        "TRANSFER_END": 25,
+        "DEQUEUE": 35,
+        "WORK_START": 35,
+        "WORK_END": 35,
+        "RETURN_SEND": 25,
+        "RESULT_ACK": 25,
+        "DECISION": 18,
+        "TRANSFER_START": 8,
+        "RECEIPT": 8,
+        "RESULT_RECEIVED": 8,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S3": 265.0,
+        "S1": 563.0,
+        "S2": 423.0
+      },
+      "mean_stage_wait_ms": {
+        "S3": 22.0,
+        "S1": 206.66666666666666,
+        "S2": 0.0
+      },
+      "transfers": 8,
+      "payload_bytes": 5728,
+      "incoming": {}
+    },
+    "B": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "RESOURCE": 1,
+        "DECISION": 16,
+        "GRANT": 6,
+        "ENQUEUE": 24,
+        "TRANSFER_END": 8,
+        "DEQUEUE": 24,
+        "WORK_START": 24,
+        "WORK_END": 24,
+        "RETURN_SEND": 8,
+        "RESULT_ACK": 8,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 468.0,
+        "S2": 296.0,
+        "S3": 124.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 232.375,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "transfers": 0,
+      "payload_bytes": 0,
+      "incoming": {}
+    },
+    "P": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "TASK_SUBMIT": 25,
+        "ENQUEUE": 41,
+        "DEQUEUE": 16,
+        "WORK_START": 16,
+        "RESOURCE": 1,
+        "WORK_END": 16,
+        "TRANSFER_START": 25,
+        "RECEIPT": 25,
+        "RESULT_RECEIVED": 25,
+        "TASK_COMPLETE": 25,
+        "RUN_START": 1,
+        "STOP_INPUT": 1,
+        "RUN_END": 1,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 720.0,
+        "S2": 391.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 210.875,
+        "S2": 0.0
+      },
+      "transfers": 25,
+      "payload_bytes": 28556,
+      "incoming": {}
+    }
+  },
+  "invalid": [],
+  "valid": true
+}

@@ -1,0 +1,135 @@
+{
+  "experiment_id": "DR08-c93c035e239b",
+  "case": "DR08",
+  "policy": "B2",
+  "mode": "Simulation",
+  "origin": "P",
+  "load": "high",
+  "requested_bandwidth": "medium",
+  "transport": "in_process",
+  "applied_bandwidth": null,
+  "invalid": [
+    "bandwidth_not_applied"
+  ],
+  "edges": [
+    [
+      "P",
+      "A"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "nodes": [
+    "P",
+    "A",
+    "B"
+  ],
+  "seed": 13,
+  "image_sha256": "3c6c9a0d0b2b738eaa5efa1ff7fb7cf9b606d2a567947ec33c5b62f3ee27c55d",
+  "node_config": [
+    {
+      "node": "P",
+      "experiment_id": "DR08-c93c035e239b",
+      "role": "phone",
+      "manager": "A",
+      "source": true,
+      "assist": false,
+      "policy": "B2",
+      "mode": "Simulation",
+      "work_ms": [
+        85,
+        47,
+        1
+      ],
+      "capacity": 64,
+      "budget": 134217728,
+      "batch": 8,
+      "mandatory_limit": 5,
+      "protect_ms": 3000,
+      "ttl_ms": 4500,
+      "worker_timeout_ms": 10000,
+      "threshold": 5,
+      "snapshot_ttl_ms": 1500,
+      "period_ms": 20,
+      "retry_ms": 350,
+      "retries": 5,
+      "terminal_limit": 100000,
+      "sim_faces": 1,
+      "bw_bpms": 2500,
+      "rtt_ms": 5,
+      "verify_ms": 2,
+      "locked": true
+    },
+    {
+      "node": "A",
+      "experiment_id": "DR08-c93c035e239b",
+      "role": "server",
+      "manager": "",
+      "source": false,
+      "assist": false,
+      "policy": "B2",
+      "mode": "Simulation",
+      "work_ms": [
+        55,
+        38,
+        15
+      ],
+      "capacity": 64,
+      "budget": 134217728,
+      "batch": 8,
+      "mandatory_limit": 5,
+      "protect_ms": 3000,
+      "ttl_ms": 4500,
+      "worker_timeout_ms": 10000,
+      "threshold": 5,
+      "snapshot_ttl_ms": 1500,
+      "period_ms": 20,
+      "retry_ms": 350,
+      "retries": 5,
+      "terminal_limit": 100000,
+      "sim_faces": 1,
+      "bw_bpms": 2500,
+      "rtt_ms": 5,
+      "verify_ms": 2,
+      "locked": true
+    },
+    {
+      "node": "B",
+      "experiment_id": "DR08-c93c035e239b",
+      "role": "server",
+      "manager": "",
+      "source": false,
+      "assist": false,
+      "policy": "B2",
+      "mode": "Simulation",
+      "work_ms": [
+        55,
+        38,
+        15
+      ],
+      "capacity": 64,
+      "budget": 134217728,
+      "batch": 8,
+      "mandatory_limit": 5,
+      "protect_ms": 3000,
+      "ttl_ms": 4500,
+      "worker_timeout_ms": 10000,
+      "threshold": 5,
+      "snapshot_ttl_ms": 1500,
+      "period_ms": 20,
+      "retry_ms": 350,
+      "retries": 5,
+      "terminal_limit": 100000,
+      "sim_faces": 1,
+      "bw_bpms": 2500,
+      "rtt_ms": 5,
+      "verify_ms": 2,
+      "locked": true
+    }
+  ],
+  "warmup": "one source task drained before t0",
+  "monitor": "jsonl only",
+  "drain_limit_ms": 15000
+}

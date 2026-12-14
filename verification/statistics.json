@@ -1,0 +1,18 @@
+{
+  "planned": 12,
+  "success": 6,
+  "partial": 1,
+  "failed": 1,
+  "rejected": 1,
+  "unfinished": 2,
+  "not_submitted": 1,
+  "window_ms": 4000,
+  "drain_ms": 2500,
+  "success_rate": 0.5,
+  "throughput_s": 1.5,
+  "mean_ms": 35.0,
+  "p50_ms": 35.0,
+  "p95_ms": 57.5,
+  "makespan_ms": 4000,
+  "truncated": true
+}

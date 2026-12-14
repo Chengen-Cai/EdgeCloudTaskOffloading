@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+package: name='tw.group13.m0' versionCode='1' versionName='0.1-sdk' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+uses-permission: name='android.permission.INTERNET'
+sdkVersion:'28'
+targetSdkVersion:'34'
+application: label='' icon=''
+launchable-activity: name='tw.group13.m0.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+2110021966A89AB89E7B3A711A3CC41009515E15BB7CD7D9AFD9138D841B7330

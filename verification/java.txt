@@ -1,0 +1,2 @@
+PASS JVM S1/S2/S3 roundtrip, RGB 37632 bytes, LE float32 max_abs=0.0, PhonePolicy
+PASS JVM -> Python multipart S1/S2/S3 sizes [716, 686, 4096]

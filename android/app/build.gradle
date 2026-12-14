@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'tw.group13.m0'
+    compileSdk 34
+    defaultConfig { applicationId 'tw.group13.m0'; minSdk 28; targetSdk 34; versionCode 1; versionName '0.1' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets {
+        main.java.srcDirs += ['src/okhttp/java']
+        main.assets.srcDirs = ['../../contracts']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+}
+dependencies {
+    implementation 'com.google.code.gson:gson:2.10'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+}

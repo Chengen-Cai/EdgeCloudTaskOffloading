@@ -1,0 +1,7 @@
+task_id,image_id,submit_at_ms,status,actual_ms,result_ms,latency_ms,path,error
+T00000,tiles.png,0,success,0.0,31.0,31.0,P>A,
+T00001,tiles.png,9,success,16.0,63.0,47.0,P>A,
+T00002,tiles.png,18,success,31.0,63.0,32.0,P>A,
+T00003,tiles.png,27,success,31.0,94.0,63.0,P>A,
+T00004,tiles.png,36,success,47.0,94.0,47.0,P>A,
+T00005,tiles.png,45,success,47.0,125.0,78.0,P>A,

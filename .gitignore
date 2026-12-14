@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.gradle/
+android/local.properties
+android/build/
+android/app/build/
+runs/
+collected/
+network-logs/
+measurements/
+*.p12
+*.jks
+.env
+deploy/compose.*.json
+!deploy/compose.generated.json

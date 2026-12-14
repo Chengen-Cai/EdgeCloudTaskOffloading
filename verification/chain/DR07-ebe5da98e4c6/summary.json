@@ -1,0 +1,151 @@
+{
+  "planned": 48,
+  "success": 48,
+  "partial": 0,
+  "failed": 0,
+  "rejected": 0,
+  "unfinished": 0,
+  "not_submitted": 0,
+  "window_ms": 1078.0,
+  "drain_ms": 640.0,
+  "success_rate": 1.0,
+  "throughput_s": 44.526901669758814,
+  "mean_ms": 419.0,
+  "p50_ms": 390.5,
+  "p95_ms": 708.15,
+  "makespan_ms": 1078.0,
+  "truncated": false,
+  "experiment_id": "DR07-ebe5da98e4c6",
+  "transport": "in_process",
+  "nodes": {
+    "A": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 2,
+        "RESOURCE": 1,
+        "GRANT": 34,
+        "ENQUEUE": 77,
+        "TRANSFER_END": 49,
+        "DEQUEUE": 52,
+        "WORK_START": 52,
+        "WORK_END": 52,
+        "RETURN_SEND": 49,
+        "RESULT_ACK": 49,
+        "DECISION": 25,
+        "TRANSFER_START": 25,
+        "RECEIPT": 25,
+        "RESULT_RECEIVED": 25,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S3": 393.0,
+        "S1": 860.0,
+        "S2": 547.0
+      },
+      "mean_stage_wait_ms": {
+        "S3": 22.083333333333332,
+        "S1": 265.7857142857143,
+        "S2": 0.0
+      },
+      "transfers": 25,
+      "payload_bytes": 17900,
+      "incoming": {}
+    },
+    "B": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 2,
+        "RESOURCE": 1,
+        "DECISION": 27,
+        "GRANT": 12,
+        "ENQUEUE": 51,
+        "TRANSFER_END": 25,
+        "DEQUEUE": 39,
+        "WORK_START": 39,
+        "WORK_END": 39,
+        "TRANSFER_START": 12,
+        "RECEIPT": 12,
+        "RETURN_SEND": 25,
+        "RESULT_ACK": 25,
+        "RESULT_RECEIVED": 12,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 718.0,
+        "S2": 517.0,
+        "S3": 187.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 270.3076923076923,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "transfers": 12,
+      "payload_bytes": 8592,
+      "incoming": {}
+    },
+    "C": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "RESOURCE": 1,
+        "DECISION": 24,
+        "GRANT": 10,
+        "ENQUEUE": 36,
+        "TRANSFER_END": 12,
+        "DEQUEUE": 36,
+        "WORK_START": 36,
+        "WORK_END": 36,
+        "RETURN_SEND": 12,
+        "RESULT_ACK": 12,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 750.0,
+        "S2": 485.0,
+        "S3": 203.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 289.0833333333333,
+        "S2": 0.0,
+        "S3": 0.0
+      },
+      "transfers": 0,
+      "payload_bytes": 0,
+      "incoming": {}
+    },
+    "P": {
+      "counts": {
+        "NODE_START": 1,
+        "CONNECTED": 1,
+        "TASK_SUBMIT": 49,
+        "ENQUEUE": 69,
+        "DEQUEUE": 20,
+        "WORK_START": 20,
+        "RESOURCE": 1,
+        "WORK_END": 20,
+        "TRANSFER_START": 49,
+        "RECEIPT": 49,
+        "RESULT_RECEIVED": 49,
+        "TASK_COMPLETE": 49,
+        "RUN_START": 1,
+        "STOP_INPUT": 1,
+        "RUN_END": 1,
+        "NODE_STOP": 1
+      },
+      "busy_ms": {
+        "S1": 891.0,
+        "S2": 501.0
+      },
+      "mean_stage_wait_ms": {
+        "S1": 258.0,
+        "S2": 0.0
+      },
+      "transfers": 49,
+      "payload_bytes": 48404,
+      "incoming": {}
+    }
+  },
+  "invalid": [],
+  "valid": true
+}

@@ -1,0 +1,1 @@
+PASS UI renderer (test DOM + real DR03 events): 3 stages, B2 costs, 3 nodes, event filter, history, read-only

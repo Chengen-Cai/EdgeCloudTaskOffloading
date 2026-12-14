@@ -1,0 +1,13 @@
+DR02-1860066530c3 36 PASS replay []
+DR07-ebe5da98e4c6 48 PASS replay []
+DR01-544cad57fa0c 24 PASS replay []
+DR02-0c4126d8bcc6 24 PASS replay []
+DR03-3f8fcee0405d 24 PASS replay []
+DR04-278a88c19a3c 24 PASS replay []
+DR05-425d804ec9a4 24 PASS replay []
+DR06-39fabd3a9c48 24 PASS replay []
+DR07-2d2aef71ee7e 24 PASS replay []
+DR08-c93c035e239b 24 PASS replay ['bandwidth_not_applied']
+DR09-26144f1d39da 24 PASS replay ['bandwidth_not_applied']
+DR03-85d5e34cb605 6 PASS replay []
+AT06 PASS {'planned': 12, 'success': 6, 'partial': 1, 'failed': 1, 'rejected': 1, 'unfinished': 2, 'not_submitted': 1, 'window_ms': 4000, 'drain_ms': 2500, 'success_rate': 0.5, 'throughput_s': 1.5, 'mean_ms': 35.0, 'p50_ms': 35.0, 'p95_ms': 57.5, 'makespan_ms': 4000, 'truncated': True}

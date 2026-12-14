@@ -1,0 +1,10 @@
+compose.generated.json services node-a, node-b, node-c
+config --quiet  3 --chain PASS
+compose.generated.json services node-a, m0-etcd-a, m0-minio-a, m0-milvus-a, node-b, m0-etcd-b, m0-minio-b, m0-milvus-b, node-c, m0-etcd-c, m0-minio-c, m0-milvus-c
+config --quiet  3 --db PASS
+compose.generated.json services node-a, node-b
+config --quiet  2 --shape PASS
+compose.generated.json services node-a, m0-etcd-a, m0-minio-a, m0-milvus-a
+config --quiet  1 --db PASS
+compose.generated.json services node-a, node-b
+config --quiet  2 PASS

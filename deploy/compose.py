@@ -39,7 +39,7 @@ def build(n=2,chain=False,db=False,shape=False):
             "volumes":[etcd+":/etcd"],"healthcheck":{"test":["CMD","etcdctl","endpoint","health"],
             "interval":"10s","timeout":"5s","retries":12}}
         key="${M0_DB_KEY:?choose isolated lab key}"
-        services[minio]={"image":"minio/minio:RELEASE.2024-10-29T16-01-48Z",
+        services[minio]={"image":"milvusdb/minio:RELEASE.2024-12-18T13-15-44Z",
             "command":["server","/data"],"volumes":[minio+":/data"],
             "environment":{"MINIO_ROOT_USER":"m0localuser","MINIO_ROOT_PASSWORD":key}}
         services[dbid]={"image":"milvusdb/milvus:v2.4.15","command":["milvus","run","standalone"],

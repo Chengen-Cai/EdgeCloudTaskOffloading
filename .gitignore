@@ -14,3 +14,32 @@ measurements/
 .env
 deploy/compose.*.json
 !deploy/compose.generated.json
+
+
+# 實驗執行結果
+/runs/
+/collected/
+/measurements/
+/network-logs/
+/Test_Results/
+
+# 本機生成的部署設定
+/deploy/compose.generated.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Android
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+
+# 環境變數與憑證
+.env
+.env.*
+!.env.example

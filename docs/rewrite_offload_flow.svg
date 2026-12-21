@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">任務卸載與執行流程圖</title>
+  <desc id="flow-desc">一張照片從手機送出、本地先處理、判斷是否交接或卸載、留在原節點或搬給伺服器分攤，最後完成比對並回傳結果的流程。</desc>
+  <defs>
+    <marker id="f-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="f-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="f-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D97706"/>
+    </marker>
+    <style>
+      .t { font-family: 'Microsoft JhengHei', 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="958" height="328" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="t" font-size="20" font-weight="700" fill="#0F172A">任務卸載與執行流程圖</text>
+  <text x="924" y="38" text-anchor="end" class="t" font-size="12" fill="#64748B">一張照片從送出到回傳結果的完整決策過程</text>
+
+  <!-- Main Flow Band -->
+  <rect x="32" y="58" width="896" height="198" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Step 1: Phone Submit -->
+  <rect x="52" y="126" width="136" height="64" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="120" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#1E3A8A">① 手機送圖</text>
+  <text x="120" y="173" text-anchor="middle" class="t" font-size="11.5" fill="#334155">P 依排程提交照片</text>
+
+  <line x1="190" y1="158" x2="216" y2="158" stroke="#64748B" stroke-width="2" marker-end="url(#f-slate)"/>
+
+  <!-- Step 2: Local Processing -->
+  <rect x="220" y="126" width="146" height="64" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text x="293" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#312E81">② 本地先處理</text>
+  <text x="293" y="173" text-anchor="middle" class="t" font-size="10.2" fill="#334155">依能力做 S1 偵測／S2 特徵</text>
+
+  <line x1="368" y1="158" x2="394" y2="158" stroke="#64748B" stroke-width="2" marker-end="url(#f-slate)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="468,112 536,158 468,204 400,158" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="468" y="153" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#92400E">需要交接</text>
+  <text x="468" y="171" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#92400E">或卸載嗎？</text>
+
+  <!-- Upper Branch: Stay Local -->
+  <path d="M 468 112 L 468 96 L 559 96" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#f-green)"/>
+  <text x="514" y="88" text-anchor="middle" class="t" font-size="11" font-weight="700" fill="#059669">否 · 本地有空</text>
+  <rect x="564" y="74" width="186" height="44" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+  <text x="657" y="94" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#065F46">留在原節點執行</text>
+  <text x="657" y="110" text-anchor="middle" class="t" font-size="10.5" fill="#475569">繼續下個階段</text>
+  <path d="M 750 96 L 840 96 L 840 120" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#f-green)"/>
+
+  <!-- Lower Branch: Offload to Server -->
+  <path d="M 468 204 L 468 219 L 559 219" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#f-amber)"/>
+  <text x="514" y="236" text-anchor="middle" class="t" font-size="11" font-weight="700" fill="#B45309">是 · 搬移分攤</text>
+  <rect x="564" y="194" width="186" height="50" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="657" y="215" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#92400E">③ 搬給伺服器分攤</text>
+  <text x="657" y="233" text-anchor="middle" class="t" font-size="10.5" fill="#78350F">B0 必要｜B1 佇列差｜B2 估時間</text>
+  <path d="M 750 219 L 840 219 L 840 196" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#f-amber)"/>
+
+  <!-- Step 4: Match & Return -->
+  <rect x="772" y="126" width="136" height="64" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="840" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#064E3B">④ 比對並回傳</text>
+  <text x="840" y="173" text-anchor="middle" class="t" font-size="10.2" fill="#334155">S3 資料庫比對 · 結果回 P</text>
+
+  <!-- Real Example Bar -->
+  <rect x="32" y="268" width="896" height="42" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="480" y="294" text-anchor="middle" class="t" font-size="12" fill="#1E3A8A"><tspan font-weight="700">真實紀錄（E03/T00004）：</tspan>P 做 S1 偵測　→　A 轉交　→　B 做 S2 特徵與 S3 比對　→　經 A 回傳 P（844 ms）</text>
+</svg>

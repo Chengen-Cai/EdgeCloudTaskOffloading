@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="res-title res-desc">
+  <title id="res-title">核心實驗結果對比：高負載下 2 台伺服器</title>
+  <desc id="res-desc">比較正常網路與 4 Mbps 嚴格限速下 B0、B1、B2 的成功任務平均延遲與完成筆數。正常網路 B2 最快（1.28 秒），嚴格限速則反轉為 B1 較快（21.63 秒）。</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Microsoft JhengHei', 'Noto Sans TC', 'PingFang TC', 'Segoe UI', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="958" height="408" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="t" font-size="20" font-weight="700" fill="#0F172A">核心實驗結果對比：高負載下 2 台伺服器（Full）</text>
+  <text x="36" y="62" class="t" font-size="12.5" fill="#64748B">成功任務平均延遲（越短越好），左右採用統一 0–120 秒比例尺</text>
+
+  <!-- Legend -->
+  <rect x="650" y="31" width="12" height="12" rx="3" fill="#10B981"/>
+  <text x="667" y="41" class="t" font-size="11.5" fill="#334155">該組最快（全完成）</text>
+  <rect x="780" y="31" width="12" height="12" rx="3" fill="#F59E0B"/>
+  <text x="797" y="41" class="t" font-size="11.5" fill="#334155">反轉變慢</text>
+  <rect x="858" y="31" width="12" height="12" rx="3" fill="#EF4444"/>
+  <text x="875" y="41" class="t" font-size="11.5" fill="#334155">未全完成</text>
+
+  <!-- Left Panel: Normal Network -->
+  <rect x="32" y="84" width="436" height="266" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="54" y="114" class="t" font-size="15.5" font-weight="700" fill="#0F172A">正常網路（E01–E03）</text>
+  <text x="446" y="113" text-anchor="end" class="t" font-size="11.5" fill="#64748B">每 150 ms 送 1 張</text>
+
+  <!-- Gridlines Left (track x=54..446, width=392 => 3.2667 px/s) -->
+  <line x1="54" y1="130" x2="54" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="152" y1="130" x2="152" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="250" y1="130" x2="250" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="348" y1="130" x2="348" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="446" y1="130" x2="446" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="54" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">0s</text>
+  <text x="152" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">30s</text>
+  <text x="250" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">60s</text>
+  <text x="348" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">90s</text>
+  <text x="446" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">120s</text>
+
+  <!-- Left B0: 82.6s -> 270px -->
+  <text x="54" y="148" class="t" font-size="13" font-weight="700" fill="#1E293B">B0 僅必要交接</text>
+  <text x="446" y="148" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#DC2626">82.6s · 僅 662/1000</text>
+  <rect x="54" y="156" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="54" y="156" width="270" height="22" rx="6" fill="#EF4444"/>
+
+  <!-- Left B1: 4.59s -> 15px -->
+  <text x="54" y="204" class="t" font-size="13" font-weight="700" fill="#1E293B">B1 佇列差</text>
+  <text x="446" y="204" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#2563EB">4.59s · 1000/1000</text>
+  <rect x="54" y="212" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="54" y="212" width="15" height="22" rx="6" fill="#3B82F6"/>
+
+  <!-- Left B2: 1.28s -> 6px min visible (true 4.2px) -->
+  <text x="54" y="260" class="t" font-size="13" font-weight="700" fill="#1E293B">B2 估計完成時間</text>
+  <text x="446" y="260" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#059669">1.28s（最快）· 1000/1000</text>
+  <rect x="54" y="268" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="54" y="268" width="7" height="22" rx="3.5" fill="#10B981"/>
+
+  <text x="54" y="336" class="t" font-size="11.5" font-weight="600" fill="#065F46">B0 佇列塞爆；B2 表現最佳（約比 B1 快 3.6 倍）</text>
+
+  <!-- Right Panel: Strict 4 Mbps -->
+  <rect x="492" y="84" width="436" height="266" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="514" y="114" class="t" font-size="15.5" font-weight="700" fill="#0F172A">嚴格限速 4 Mbps（E23–E25）</text>
+  <text x="906" y="113" text-anchor="end" class="t" font-size="11.5" fill="#64748B">約 0.5 MB/s · 僅限 A ↔ B</text>
+
+  <!-- Gridlines Right (track x=514..906, width=392 => 3.2667 px/s) -->
+  <line x1="514" y1="130" x2="514" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="612" y1="130" x2="612" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="710" y1="130" x2="710" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="808" y1="130" x2="808" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="906" y1="130" x2="906" y2="300" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="514" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">0s</text>
+  <text x="612" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">30s</text>
+  <text x="710" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">60s</text>
+  <text x="808" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">90s</text>
+  <text x="906" y="314" text-anchor="middle" class="t" font-size="10.5" fill="#94A3B8">120s</text>
+
+  <!-- Right B0: 114.0s -> 372px -->
+  <text x="514" y="148" class="t" font-size="13" font-weight="700" fill="#1E293B">B0 僅必要交接</text>
+  <text x="906" y="148" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#DC2626">114.0s · 僅 654/1000（拒收 57）</text>
+  <rect x="514" y="156" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="514" y="156" width="372" height="22" rx="6" fill="#EF4444"/>
+
+  <!-- Right B1: 21.63s -> 71px -->
+  <text x="514" y="204" class="t" font-size="13" font-weight="700" fill="#1E293B">B1 佇列差</text>
+  <text x="906" y="204" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#059669">21.63s（較快）· 1000/1000</text>
+  <rect x="514" y="212" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="514" y="212" width="71" height="22" rx="6" fill="#10B981"/>
+
+  <!-- Right B2: 29.28s -> 96px -->
+  <text x="514" y="260" class="t" font-size="13" font-weight="700" fill="#1E293B">B2 估計完成時間</text>
+  <text x="906" y="260" text-anchor="end" class="t" font-size="12.5" font-weight="700" fill="#B45309">29.28s（反轉變慢）· 1000/1000</text>
+  <rect x="514" y="268" width="392" height="22" rx="6" fill="#E2E8F0"/>
+  <rect x="514" y="268" width="96" height="22" rx="6" fill="#F59E0B"/>
+
+  <text x="514" y="336" class="t" font-size="11.5" font-weight="600" fill="#92400E">出現反轉：嚴格限速下 B1 平均延遲比 B2 低 7.65 秒</text>
+
+  <!-- Footer -->
+  <text x="480" y="383" text-anchor="middle" class="t" font-size="12" fill="#64748B">25 輪合計 25,000 筆：23,497 成功、1,383 失敗、120 拒收　｜　延遲僅統計成功任務，比較時須連同完成筆數一起看</text>
+</svg>
